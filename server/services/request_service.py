@@ -1,37 +1,29 @@
 from datetime import date, datetime
+from decimal import Decimal, InvalidOperation
+import re
+
+from sqlalchemy import select
 
 from extensions import db
-
 from models.request.request import Request
 from models.request.requestItem import RequestItem
 from models.request.requestStatusHistory import RequestStatusHistory
 from models.user.user import User
-
 from utils.stats import increment_stat
+from utils.request_catalog import REQUEST_STATUSES, ITEM_STATUSES, DEPARTMENTS
+
+
+class EditConflictError(Exception):
+    """Заявка на сервере изменилась после открытия черновика."""
 
 
 class RequestService:
     ITEMS_PER_PAGE = 15
 
-    VALID_STATUSES = {
-        "undeclared",
-        "active",
-        "archived",
-    }
-
-    VALID_ITEM_STATUSES = {
-        "in_progress",
-        "done",
-        "rejected",
-        "on_payment",
-        "in_manufacture",
-        "on_the_way"
-    }
-
-    VALID_DEPARTMENTS = {
-        "supply",
-        "rezo",
-    }
+    # Справочники поддерживаются в одном месте: utils/request_catalog.py
+    VALID_STATUSES = frozenset(REQUEST_STATUSES)
+    VALID_ITEM_STATUSES = frozenset(ITEM_STATUSES)
+    VALID_DEPARTMENTS = frozenset(DEPARTMENTS)
 
     BUSINESS_ITEM_FIELDS = {
         "name",
@@ -542,6 +534,146 @@ class RequestService:
 
         db.session.commit()
 
+        return request_obj
+
+    @staticmethod
+    def update_request_batch(request_id, actor, data):
+        """Атомарно обновить комментарий и ВСЕ существующие позиции.
+
+        Вызывающий маршрут обязан выполнить db.session.rollback() при ошибке.
+        Другие писатели в эту заявку должны использовать ту же блокировку,
+        иначе версионный контроль не охватит их конкурентные изменения.
+        """
+        if not isinstance(data, dict):
+            raise ValueError("Ожидается JSON-объект")
+
+        required = {"source_updated_at", "comment", "items"}
+        if set(data) != required:
+            raise ValueError("Ожидаются source_updated_at, comment, items")
+
+        comment = data["comment"]
+        items_data = data["items"]
+        source_version = data["source_updated_at"]
+
+        if not isinstance(comment, str) or len(comment) > 10000:
+            raise ValueError("Некорректный комментарий")
+        if not isinstance(items_data, list) or len(items_data) > 500:
+            raise ValueError("Некорректный список позиций")
+        if source_version is not None and not isinstance(source_version, str):
+            raise ValueError("Некорректная версия заявки")
+
+        request_obj = db.session.execute(
+            select(Request)
+            .where(Request.id == request_id)
+            .with_for_update()
+        ).scalar_one_or_none()
+        if request_obj is None:
+            return None
+
+        if not RequestService._can_edit_request(actor, request_obj):
+            raise PermissionError("Недостаточно прав для редактирования заявки")
+
+        # Используем тот же ISO-формат, который отдаёт serialize_request().
+        current_version = (
+            request_obj.updated_at.isoformat()
+            if request_obj.updated_at else None
+        )
+        if current_version != source_version:
+            raise EditConflictError(
+                "Заявка уже изменена другим пользователем. "
+                "Перезагрузите данные и сравните изменения."
+            )
+
+        current_items = db.session.execute(
+            select(RequestItem)
+            .where(RequestItem.request_id == request_id)
+            .order_by(RequestItem.id)
+            .with_for_update()
+        ).scalars().all()
+        item_by_id = {item.id: item for item in current_items}
+
+        item_values = {}
+        expected_fields = {
+            "id", "name", "unit", "quantity", "deadline", "description"
+        }
+        for position, raw in enumerate(items_data, start=1):
+            if not isinstance(raw, dict) or set(raw) != expected_fields:
+                raise ValueError(f"Позиция {position}: неверный набор полей")
+
+            item_id = raw["id"]
+            if type(item_id) is not int or item_id <= 0:
+                raise ValueError(f"Позиция {position}: неверный ID")
+            if item_id in item_values:
+                raise ValueError(f"Позиция {position}: повторяющийся ID")
+
+            name, unit, description = (
+                raw["name"], raw["unit"], raw["description"]
+            )
+            if not isinstance(name, str) or not name.strip():
+                raise ValueError(f"Позиция {position}: введите название")
+            if not isinstance(unit, str) or not unit.strip():
+                raise ValueError(f"Позиция {position}: введите единицу")
+            if not isinstance(description, str):
+                raise ValueError(f"Позиция {position}: неверное описание")
+            # Уточни ограничения, заданные в колонках SQLAlchemy-модели.
+            if len(name) > 1000 or len(unit) > 100 or len(description) > 10000:
+                raise ValueError(f"Позиция {position}: слишком длинное поле")
+
+            raw_quantity = raw["quantity"]
+            if not isinstance(raw_quantity, str) or not re.fullmatch(
+                r"[0-9]{1,9}(?:\.[0-9]{1,3})?", raw_quantity
+            ):
+                raise ValueError(f"Позиция {position}: неверное количество")
+            try:
+                quantity = Decimal(raw_quantity)
+            except InvalidOperation as exc:
+                raise ValueError(f"Позиция {position}: неверное количество") from exc
+            if quantity <= 0 or quantity >= 1000000000:
+                raise ValueError(f"Позиция {position}: количество вне диапазона")
+
+            deadline_raw = raw["deadline"]
+            if deadline_raw in (None, ""):
+                deadline = None
+            elif isinstance(deadline_raw, str):
+                try:
+                    deadline = date.fromisoformat(deadline_raw)
+                except ValueError as exc:
+                    raise ValueError(
+                        f"Позиция {position}: неверная дата"
+                    ) from exc
+            else:
+                raise ValueError(f"Позиция {position}: неверная дата")
+
+            item_values[item_id] = {
+                "name": name.strip(),
+                "unit": unit.strip(),
+                "description": description.strip(),
+                "quantity": quantity,
+                "deadline": deadline,
+            }
+
+        # Не допускаем ни подмену чужой позиции, ни потерю позиции.
+        if set(item_values) != set(item_by_id):
+            raise EditConflictError(
+                "Список позиций изменился или содержит чужие позиции"
+            )
+
+        changed = request_obj.comment != comment
+        for item_id, values in item_values.items():
+            item = item_by_id[item_id]
+            for field, value in values.items():
+                if getattr(item, field) != value:
+                    setattr(item, field, value)
+                    changed = True
+
+        if changed:
+            request_obj.comment = comment
+            request_obj.is_edited = True
+            # Версия родителя меняется и при изменении только позиции.
+            request_obj.updated_at = datetime.utcnow()
+
+        # Ровно одна транзакционная фиксация.
+        db.session.commit()
         return request_obj
 
     @staticmethod
@@ -1076,3 +1208,4 @@ class RequestService:
             )
             .all()
         )
+

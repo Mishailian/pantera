@@ -32,8 +32,13 @@ def _get_allowed_roles_for_head(actor):
 def get_pending_count():
     token = request.headers.get("Authorization", "").replace("Token ", "").strip()
     actor = AuthService.get_user_by_token(token)
+
+
     if not actor:
-        return jsonify({"count": 0})
+        return jsonify({
+            "error": "Unauthorized"
+        }), 401
+
 
     allowed = _get_allowed_roles_for_head(actor)
     if not allowed:

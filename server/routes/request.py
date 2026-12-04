@@ -1,4 +1,4 @@
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, jsonify, request, current_app
 from sqlalchemy import String, cast, exists, or_
 from sqlalchemy.orm import aliased
 
@@ -6,7 +6,8 @@ from extensions import db
 from models.request.request import Request
 from models.request.requestItem import RequestItem
 from models.user.user import User
-from services.request_service import RequestService
+from services.request_service import RequestService, EditConflictError
+from utils.request_catalog import REQUEST_STATUSES, DEPARTMENTS, get_request_catalog
 from utils.serializers import (
     serialize_deleted_request,
     serialize_many,
@@ -40,12 +41,7 @@ _ALL_DEPARTMENT_ROLES = {
 }
 
 
-_VALID_STATUSES = {
-    "active",
-    "undeclared",
-    "archived",
-}
-
+_VALID_STATUSES = set(REQUEST_STATUSES)
 
 _VALID_SEARCH_FIELDS = {
     "",
@@ -277,12 +273,7 @@ def list_requests():
     else:
         department = requested_department
 
-    if department not in {
-        None,
-        "",
-        "supply",
-        "rezo",
-    }:
+    if department not in {None, "", *DEPARTMENTS}:
         return jsonify({
             "error": "Invalid department",
         }), 400
@@ -461,6 +452,59 @@ def list_requests():
             pagination
         )
     ), 200
+
+
+@requests_bp.get("/catalog")
+def get_catalog():
+    actor = _get_actor()
+    if not actor or not actor.is_active:
+        return jsonify({"error": "Authentication required"}), 401
+
+    return jsonify(get_request_catalog()), 200
+
+
+@requests_bp.patch("/<int:request_id>/edit-batch")
+def edit_request_batch(request_id):
+    actor = _get_actor()
+    if not actor or not actor.is_active:
+        return jsonify({"error": "Authentication required"}), 401
+
+    if not request.is_json:
+        return jsonify({"error": "Ожидается JSON"}), 415
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "Некорректный JSON"}), 400
+
+    try:
+        updated = RequestService.update_request_batch(
+            request_id=request_id,
+            actor=actor,
+            data=data,
+        )
+        if updated is None:
+            db.session.rollback()
+            return jsonify({"error": "Заявка не найдена"}), 404
+
+        return jsonify(serialize_request(updated)), 200
+    except EditConflictError as exc:
+        db.session.rollback()
+        return jsonify({
+            "error": str(exc),
+            "code": "EDIT_CONFLICT",
+        }), 409
+    except PermissionError as exc:
+        db.session.rollback()
+        return jsonify({"error": str(exc)}), 403
+    except ValueError as exc:
+        db.session.rollback()
+        return jsonify({"error": str(exc)}), 400
+    except Exception:
+        db.session.rollback()
+        current_app.logger.exception(
+            "Batch request update failed: %s", request_id
+        )
+        return jsonify({"error": "Внутренняя ошибка сервера"}), 500
 
 
 @requests_bp.get(
@@ -883,3 +927,4 @@ def delete_request(request_id):
         "message":
             "Request deleted successfully",
     }), 200
+

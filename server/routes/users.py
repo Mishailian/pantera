@@ -18,6 +18,7 @@ from utils.serializers import (
     serialize_user,
 )
 from utils.stats import increment_stat
+from utils.request_catalog import REQUEST_STATUSES
 
 
 users_bp = Blueprint(
@@ -31,11 +32,7 @@ DEFAULT_PAGE_SIZE = 15
 MAX_PAGE_SIZE = 100
 
 
-VALID_REQUEST_STATUSES = {
-    "undeclared",
-    "active",
-    "archived",
-}
+VALID_REQUEST_STATUSES = set(REQUEST_STATUSES)
 
 
 CAN_MANAGE_USERS = {
@@ -430,6 +427,10 @@ def _serialize_request_pagination(
 
 @users_bp.get("/")
 def list_users():
+    actor = _get_actor()
+    if not actor or not actor.is_active:
+        return jsonify({"error": "Authorization required"}), 401
+
     users = AuthService.get_users()
 
     return jsonify(
@@ -1661,3 +1662,4 @@ def delete_user(user_id):
     return jsonify({
         "message": "Пользователь удалён",
     }), 200
+

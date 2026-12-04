@@ -78,5 +78,14 @@ class User(db.Model):
     def is_admin(self) -> bool:
         return self.has_role("admin")
 
+    def has_permission(self, code: str) -> bool:
+        if not self.is_active or self.role is None:
+            return False
+
+        return any(
+            permission.code == code
+            for permission in self.role.permissions
+        )
+
     def __repr__(self):
         return f"<User id={self.id} number={self.number}>"

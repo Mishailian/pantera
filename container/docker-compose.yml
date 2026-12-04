@@ -41,20 +41,44 @@ services:
     networks:
       - app-network
 
+
+
   frontend:
-    build:
-      context: ../client
-      dockerfile: Dockerfile
-    restart: unless-stopped
-    working_dir: /app
-    volumes:
-      - ../client:/app
-      - /app/node_modules
-    command: npm run dev -- --host
-    depends_on:
-      - backend
-    networks:
-      - app-network
+      build:
+        context: ../client
+        dockerfile: Dockerfile
+
+      restart: unless-stopped
+      working_dir: /app
+
+      volumes:
+        - ../client:/app
+        - /app/node_modules
+        - /app/.next
+
+      environment:
+        NODE_ENV: development
+        FLASK_API_URL: http://backend:5000/api/v1
+
+      ports:
+        - "127.0.0.1:3000:3000"
+
+      command:
+        - sh
+        - -c
+        - |
+          if [ ! -x node_modules/.bin/next ]; then
+            npm ci || exit 1
+          fi
+          exec npm run dev -- --hostname 0.0.0.0
+
+      depends_on:
+        - backend
+
+      networks:
+        - app-network
+
+
 
   nginx:
     image: nginx:stable
