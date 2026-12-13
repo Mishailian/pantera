@@ -1,9 +1,12 @@
+
 "use client";
 
 import { CalendarDays, UserRound } from "lucide-react";
 
 import type { RequestItemDTO } from "../model/request.dto";
 import type { StatusMeta } from "../api/request-catalog.api";
+
+import { LinkedText } from "@/shared/ui/LinkedText";
 
 import { StatusBadge } from "./StatusBadge";
 import { StatusSelect } from "./StatusSelect";
@@ -42,18 +45,22 @@ export function RequestItemCard({
           Позиция №{index + 1}
         </span>
 
-        <StatusBadge code={item.work_status} metadata={statusMetadata} />
+        <StatusBadge
+          code={item.work_status}
+          metadata={statusMetadata}
+        />
       </div>
 
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-        <div className="xl:col-span-2">
+        <div className="min-w-0 xl:col-span-2">
           <p className="text-xs font-semibold uppercase text-slate-400">
             Наименование
           </p>
 
-          <p className="mt-2 whitespace-pre-wrap break-words font-bold text-slate-900">
-            {item.name}
-          </p>
+          <LinkedText
+            text={item.name}
+            className="mt-2 font-bold text-slate-900"
+          />
         </div>
 
         <div>
@@ -81,7 +88,9 @@ export function RequestItemCard({
       <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 text-sm text-slate-600">
         <UserRound className="h-4 w-4" />
 
-        <span className="text-slate-400">Исполнитель:</span>
+        <span className="text-slate-400">
+          Исполнитель:
+        </span>
 
         <span className="font-semibold">
           {item.assigned_to_user?.full_name || "Не назначен"}
@@ -94,9 +103,10 @@ export function RequestItemCard({
             Комментарий к позиции
           </p>
 
-          <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-slate-700">
-            {item.description}
-          </p>
+          <LinkedText
+            text={item.description}
+            className="mt-2 text-sm leading-6 text-slate-700"
+          />
         </div>
       )}
 
@@ -118,3 +128,4 @@ export function RequestItemCard({
     </article>
   );
 }
+
