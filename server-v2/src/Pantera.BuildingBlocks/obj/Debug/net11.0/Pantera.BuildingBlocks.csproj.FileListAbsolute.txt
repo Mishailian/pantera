@@ -1,0 +1,13 @@
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.BuildingBlocks/bin/Debug/net11.0/Pantera.BuildingBlocks.deps.json
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.BuildingBlocks/bin/Debug/net11.0/Pantera.BuildingBlocks.dll
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.BuildingBlocks/bin/Debug/net11.0/Pantera.BuildingBlocks.pdb
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.BuildingBlocks/obj/Debug/net11.0/Pantera.BuildingBlocks.GeneratedMSBuildEditorConfig.editorconfig
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.BuildingBlocks/obj/Debug/net11.0/Pantera.BuildingBlocks.AssemblyInfoInputs.cache
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.BuildingBlocks/obj/Debug/net11.0/Pantera.BuildingBlocks.AssemblyInfo.cs
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.BuildingBlocks/obj/Debug/net11.0/Pantera.BuildingBlocks.csproj.CoreCompileInputs.cache
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.BuildingBlocks/obj/Debug/net11.0/Pantera.BuildingBlocks.sourcelink.json
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.BuildingBlocks/obj/Debug/net11.0/Pantera.BuildingBlocks.dll
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.BuildingBlocks/obj/Debug/net11.0/refint/Pantera.BuildingBlocks.dll
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.BuildingBlocks/obj/Debug/net11.0/Pantera.BuildingBlocks.pdb
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.BuildingBlocks/obj/Debug/net11.0/ref/Pantera.BuildingBlocks.dll
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.BuildingBlocks/obj/Debug/net11.0/Pantera..C5D99E20.Up2Date

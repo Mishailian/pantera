@@ -1,0 +1,16 @@
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Procurement/bin/Debug/net11.0/Pantera.Modules.Procurement.deps.json
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Procurement/bin/Debug/net11.0/Pantera.Modules.Procurement.dll
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Procurement/bin/Debug/net11.0/Pantera.Modules.Procurement.pdb
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Procurement/bin/Debug/net11.0/Pantera.BuildingBlocks.dll
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Procurement/bin/Debug/net11.0/Pantera.BuildingBlocks.pdb
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Procurement/obj/Debug/net11.0/Pantera.Modules.Procurement.csproj.AssemblyReference.cache
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Procurement/obj/Debug/net11.0/Pantera.Modules.Procurement.GeneratedMSBuildEditorConfig.editorconfig
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Procurement/obj/Debug/net11.0/Pantera.Modules.Procurement.AssemblyInfoInputs.cache
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Procurement/obj/Debug/net11.0/Pantera.Modules.Procurement.AssemblyInfo.cs
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Procurement/obj/Debug/net11.0/Pantera.Modules.Procurement.csproj.CoreCompileInputs.cache
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Procurement/obj/Debug/net11.0/Pantera.Modules.Procurement.sourcelink.json
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Procurement/obj/Debug/net11.0/Pantera..3E563122.Up2Date
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Procurement/obj/Debug/net11.0/Pantera.Modules.Procurement.dll
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Procurement/obj/Debug/net11.0/refint/Pantera.Modules.Procurement.dll
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Procurement/obj/Debug/net11.0/Pantera.Modules.Procurement.pdb
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Procurement/obj/Debug/net11.0/ref/Pantera.Modules.Procurement.dll

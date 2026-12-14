@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Pantera.BuildingBlocks\Pantera.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\Pantera.Modules.Procurement\Pantera.Modules.Procurement.csproj" />
+    <ProjectReference Include="..\Pantera.Infrastructure\Pantera.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

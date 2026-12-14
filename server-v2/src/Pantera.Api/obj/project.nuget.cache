@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "dgSpecHash": "qSSiu1jSa8c=",
+  "success": true,
+  "projectFilePath": "/Users/mishail/Archive/pantera/server-v2/src/Pantera.Api/Pantera.Api.csproj",
+  "expectedPackageFiles": [
+    "/Users/mishail/.nuget/packages/microsoft.entityframeworkcore/11.0.1/microsoft.entityframeworkcore.11.0.1.nupkg.sha512",
+    "/Users/mishail/.nuget/packages/microsoft.entityframeworkcore.abstractions/11.0.1/microsoft.entityframeworkcore.abstractions.11.0.1.nupkg.sha512",
+    "/Users/mishail/.nuget/packages/microsoft.entityframeworkcore.analyzers/11.0.1/microsoft.entityframeworkcore.analyzers.11.0.1.nupkg.sha512",
+    "/Users/mishail/.nuget/packages/microsoft.entityframeworkcore.relational/11.0.0/microsoft.entityframeworkcore.relational.11.0.0.nupkg.sha512",
+    "/Users/mishail/.nuget/packages/npgsql/11.0.0/npgsql.11.0.0.nupkg.sha512",
+    "/Users/mishail/.nuget/packages/npgsql.entityframeworkcore.postgresql/11.0.0/npgsql.entityframeworkcore.postgresql.11.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

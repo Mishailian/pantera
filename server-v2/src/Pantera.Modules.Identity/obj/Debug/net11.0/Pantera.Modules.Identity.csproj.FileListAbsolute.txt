@@ -1,0 +1,13 @@
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Identity/bin/Debug/net11.0/Pantera.Modules.Identity.deps.json
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Identity/bin/Debug/net11.0/Pantera.Modules.Identity.dll
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Identity/bin/Debug/net11.0/Pantera.Modules.Identity.pdb
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Identity/obj/Debug/net11.0/Pantera.Modules.Identity.GeneratedMSBuildEditorConfig.editorconfig
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Identity/obj/Debug/net11.0/Pantera.Modules.Identity.AssemblyInfoInputs.cache
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Identity/obj/Debug/net11.0/Pantera.Modules.Identity.AssemblyInfo.cs
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Identity/obj/Debug/net11.0/Pantera.Modules.Identity.csproj.CoreCompileInputs.cache
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Identity/obj/Debug/net11.0/Pantera.Modules.Identity.sourcelink.json
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Identity/obj/Debug/net11.0/Pantera.Modules.Identity.dll
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Identity/obj/Debug/net11.0/refint/Pantera.Modules.Identity.dll
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Identity/obj/Debug/net11.0/Pantera.Modules.Identity.pdb
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Identity/obj/Debug/net11.0/ref/Pantera.Modules.Identity.dll
+/Users/mishail/Archive/pantera/server-v2/src/Pantera.Modules.Identity/obj/Debug/net11.0/Pantera..E79819EC.Up2Date

@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v11.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v11.0": {
+      "Pantera.Modules.Procurement/1.0.0": {
+        "dependencies": {
+          "Pantera.BuildingBlocks": "1.0.0"
+        },
+        "runtime": {
+          "Pantera.Modules.Procurement.dll": {}
+        }
+      },
+      "Pantera.BuildingBlocks/1.0.0": {
+        "runtime": {
+          "Pantera.BuildingBlocks.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Pantera.Modules.Procurement/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Pantera.BuildingBlocks/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
